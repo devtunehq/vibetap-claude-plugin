@@ -1,0 +1,21 @@
+{
+  "name": "vibetap",
+  "version": "1.0.0",
+  "description": "AI-powered test generation for vibe coders. Generates comprehensive tests for code changes, with security-focused variants and automatic application.",
+  "author": {
+    "name": "DevTune HQ",
+    "email": "hello@devtunehq.com",
+    "url": "https://vibetap.dev"
+  },
+  "homepage": "https://vibetap.dev",
+  "repository": "https://github.com/devtunehq/vibetap-claude-plugin",
+  "license": "MIT",
+  "keywords": ["testing", "test-generation", "security", "vibetap", "vibe-coding"],
+  "commands": [
+    "./commands/vibetap.md",
+    "./commands/vibetap-security.md",
+    "./commands/vibetap-apply.md"
+  ],
+  "agents": "./agents/",
+  "hooks": "./hooks/hooks.json"
+}
