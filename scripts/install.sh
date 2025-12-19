@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # VibeTap CLI Installer
-# Usage: curl -sSL https://vibetap.dev/install.sh | bash
+# Usage: curl -sSL https://raw.githubusercontent.com/devtunehq/vibetap-claude-plugin/main/scripts/install.sh | bash
 #
 # This script downloads and installs the VibeTap CLI to ~/.local/bin
 # No sudo required.

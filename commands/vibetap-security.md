@@ -68,7 +68,7 @@ Stop and show this message:
 
 Install with one command:
 
-  curl -sSL https://vibetap.dev/install.sh | bash
+  curl -sSL https://raw.githubusercontent.com/devtunehq/vibetap-claude-plugin/main/scripts/install.sh | bash
 
 After installing, run /vibetap-security again.
 ```
