@@ -18,7 +18,31 @@ The command accepts:
 
 ## How to Apply
 
-### Step 1: Run VibeTap Apply
+### Step 1: Check for VibeTap CLI
+
+**IMPORTANT**: First, check if the VibeTap CLI is installed:
+
+```bash
+vibetap --version
+```
+
+#### If CLI is NOT installed:
+
+Stop and show this message:
+
+```
+🔧 VibeTap CLI not found
+
+Install with one command:
+
+  curl -sSL https://vibetap.dev/install.sh | bash
+
+After installing, run /vibetap to generate suggestions, then /vibetap-apply to apply them.
+```
+
+Do NOT proceed without the CLI installed.
+
+### Step 2: Run VibeTap Apply
 
 Execute the CLI to apply suggestions:
 
@@ -33,40 +57,18 @@ If no arguments provided, run interactively:
 vibetap apply
 ```
 
-### Step 2: Handle File Changes
+### Step 3: Handle File Changes
 
 If source files have changed since suggestions were generated, the CLI will warn. Options:
 - Tell user to regenerate with `/vibetap`
 - Force apply with `vibetap apply --force $ARGUMENTS`
 
-### Step 3: Confirm Success
+### Step 4: Confirm Success
 
 After applying, show:
 - Which files were created/modified
 - How to run the tests
 - How to revert if needed
-
-## Fallback: Direct Application
-
-If the VibeTap CLI isn't available, apply suggestions directly by:
-
-1. Reading the last suggestions from `.vibetap/last-suggestions.json`
-2. Creating the test files at the specified paths
-3. Creating parent directories if needed
-
-### Example Direct Apply
-
-```typescript
-// Read suggestions
-const suggestions = JSON.parse(
-  fs.readFileSync('.vibetap/last-suggestions.json', 'utf-8')
-);
-
-// Apply selected suggestion
-const suggestion = suggestions.response.suggestions[selectedIndex];
-fs.mkdirSync(path.dirname(suggestion.file_path), { recursive: true });
-fs.writeFileSync(suggestion.file_path, suggestion.code);
-```
 
 ## Output Format
 

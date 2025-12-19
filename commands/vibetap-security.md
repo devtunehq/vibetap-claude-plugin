@@ -51,23 +51,37 @@ Generate security-focused test cases that protect vibe coders from shipping vuln
 
 ## How to Generate Security Tests
 
-### Step 1: Run VibeTap with Security Flag
+### Step 1: Check for VibeTap CLI
+
+**IMPORTANT**: First, check if the VibeTap CLI is installed:
+
+```bash
+vibetap --version
+```
+
+#### If CLI is NOT installed:
+
+Stop and show this message:
+
+```
+🔧 VibeTap CLI not found
+
+Install with one command:
+
+  curl -sSL https://vibetap.dev/install.sh | bash
+
+After installing, run /vibetap-security again.
+```
+
+Do NOT proceed without the CLI installed.
+
+### Step 2: Run VibeTap with Security Flag
 
 ```bash
 vibetap now --security
 ```
 
 This prioritizes security guardrail tests in the suggestions.
-
-### Step 2: Analyze Current Context
-
-If CLI isn't available, analyze the code for:
-- Authentication/authorization code
-- User input handling
-- Database queries
-- API endpoints
-- File operations
-- External service calls
 
 ### Step 3: Generate Attack Simulations
 

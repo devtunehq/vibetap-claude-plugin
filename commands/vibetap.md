@@ -14,18 +14,47 @@ Generate comprehensive, high-quality tests for the code the user is working on. 
 
 ### Step 1: Check for VibeTap CLI
 
-First, check if the VibeTap CLI is installed and authenticated:
+**IMPORTANT**: First, check if the VibeTap CLI is installed:
 
 ```bash
 vibetap --version
 ```
 
-If not installed, tell the user:
-"VibeTap CLI is not installed. Install it with: `cargo install vibetap-cli` or download from https://vibetap.dev"
+#### If CLI is NOT installed:
+
+Stop and show this message:
+
+```
+🔧 VibeTap CLI not found
+
+Install with one command:
+
+  curl -sSL https://vibetap.dev/install.sh | bash
+
+Or manually:
+  • macOS/Linux: Download from https://github.com/devtunehq/vibetap-cli/releases
+  • With Cargo: cargo install vibetap-cli
+
+After installing, run /vibetap again.
+```
+
+Do NOT proceed with test generation if CLI is not installed. The CLI is required.
+
+#### If CLI is installed but not authenticated:
+
+Run `vibetap auth status` to check. If not authenticated:
+
+```
+🔑 Not authenticated
+
+Run: vibetap auth login
+
+This opens your browser to sign in. First 10 test generations are free!
+```
 
 ### Step 2: Run VibeTap
 
-Execute the VibeTap CLI to generate test suggestions:
+Once CLI is installed and authenticated, execute:
 
 ```bash
 vibetap now
@@ -47,32 +76,6 @@ After showing suggestions, tell the user:
 - "Run `/vibetap-apply <number>` to apply a suggestion"
 - "Run `/vibetap-apply all` to apply all suggestions"
 - "Run `/vibetap-security` for security-focused tests"
-
-## Fallback: Direct Generation
-
-If the VibeTap CLI is not available, generate tests directly by:
-
-1. Analyzing the current code context
-2. Identifying functions, classes, and APIs to test
-3. Generating tests that match the project's existing style
-
-### Style Detection
-
-Look at existing tests in the project to match:
-- Test framework (vitest, jest, pytest, mocha, etc.)
-- Naming conventions (describe/it vs test)
-- Assertion style (expect vs assert)
-- Mocking patterns
-- File organization (__tests__ vs .test.ts vs tests/)
-
-### Test Categories
-
-Generate tests covering:
-- **Happy paths**: Expected behavior with valid inputs
-- **Edge cases**: Boundary conditions, empty inputs, nulls
-- **Error handling**: Invalid inputs, exceptions, failures
-- **Security**: Input validation, injection prevention
-- **Integration**: Component interactions, API calls
 
 ## Output Format
 
