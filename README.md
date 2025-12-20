@@ -1,29 +1,78 @@
-# VibeTap Claude Code Plugin
+<p align="center">
+  <img src="https://vibetap.dev/logo.svg" alt="VibeTap" width="120" />
+</p>
 
-AI-powered test generation for vibe coders. Ship fast, ship safe.
+<h1 align="center">VibeTap for Claude Code</h1>
+
+<p align="center">
+  <strong>AI-powered test generation, right in your IDE</strong>
+</p>
+
+<p align="center">
+  Ship fast. Ship safe. Never forget to write tests.
+</p>
+
+<p align="center">
+  <a href="https://github.com/devtunehq/vibetap-claude-plugin/releases"><img src="https://img.shields.io/github/v/release/devtunehq/vibetap-claude-plugin?style=flat-square&color=blue" alt="Release" /></a>
+  <a href="https://github.com/devtunehq/vibetap-claude-plugin/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=flat-square" alt="License" /></a>
+  <a href="https://discord.gg/vibetap"><img src="https://img.shields.io/discord/1234567890?style=flat-square&label=discord&color=5865F2" alt="Discord" /></a>
+</p>
+
+<p align="center">
+  <a href="#installation">Installation</a> •
+  <a href="#commands">Commands</a> •
+  <a href="#features">Features</a> •
+  <a href="#how-it-works">How It Works</a> •
+  <a href="#contributing">Contributing</a>
+</p>
+
+---
 
 ## What is VibeTap?
 
-VibeTap is a safety net for solo devs who ship fast and want confidence without slowing down. It automatically suggests tests for your code changes, focusing on:
+**VibeTap is a safety net for vibe coders.**
 
-- **Risk reduction**: Catch bugs before users do
-- **Security**: Find vulnerabilities before hackers
-- **Confidence**: Know your changes won't break things
-- **Speed**: Tests are generated, not written from scratch
+You ship fast, iterate quickly, and don't want to slow down. But bugs, security holes, and regressions can ruin your day.
+
+VibeTap automatically suggests tests for your code changes:
+
+- **Catch bugs** before users do
+- **Find vulnerabilities** before hackers
+- **Build confidence** in every commit
+- **Match your style** - learns from your existing tests
+
+```
+User: /vibetap
+
+🔍 Analyzing your staged changes...
+
+📝 Found 3 test suggestions:
+
+1. 🧪 Unit Test: validateEmail function
+   Tests email validation with edge cases: empty, invalid format, special chars
+
+2. 🔒 Security Test: Password handling
+   Tests for timing attacks, rate limiting, and secure comparison
+
+3. 🔗 Integration Test: User signup flow
+   End-to-end test for registration with email verification
+
+Run `/vibetap-apply 1` to add the first test, or `/vibetap-apply all` for everything.
+```
 
 ## Installation
 
-### From Marketplace
+### Option 1: Claude Code Marketplace
 
 ```bash
-/plugin marketplace add devtunehq
-/plugin install vibetap@devtunehq
+/plugins marketplace add devtunehq
+/plugins install vibetap@devtunehq
 ```
 
-### From GitHub
+### Option 2: From GitHub
 
 ```bash
-/plugin install https://github.com/devtunehq/vibetap-claude-plugin
+/plugins install https://github.com/devtunehq/vibetap-claude-plugin
 ```
 
 ### Requirements
@@ -31,162 +80,249 @@ VibeTap is a safety net for solo devs who ship fast and want confidence without 
 For full functionality, install the VibeTap CLI:
 
 ```bash
-# macOS / Linux
+# One-liner (macOS / Linux)
 curl -sSL https://vibetap.dev/install.sh | sh
 
 # Or with Cargo
 cargo install vibetap-cli
+
+# Authenticate
+vibetap auth login
+```
+
+## Commands
+
+| Command | Description |
+|---------|-------------|
+| `/vibetap` | Generate test suggestions for your current changes |
+| `/vibetap-security` | Focus specifically on security vulnerability tests |
+| `/vibetap-apply <n>` | Apply one or more test suggestions |
+
+### Usage Examples
+
+```bash
+# Generate tests for staged changes
+/vibetap
+
+# Focus on security tests
+/vibetap-security
+
+# Apply specific suggestions
+/vibetap-apply 1        # Apply suggestion 1
+/vibetap-apply 1 2 3    # Apply multiple
+/vibetap-apply 1-3      # Apply range
+/vibetap-apply all      # Apply everything
 ```
 
 ## Features
 
-### Commands
-
-| Command | Description |
-|---------|-------------|
-| `/vibetap` | Generate test suggestions for staged changes |
-| `/vibetap-security` | Focus on security vulnerability tests |
-| `/vibetap-apply <n>` | Apply suggestion(s) to your project |
-
 ### Proactive Suggestions
 
-The plugin automatically suggests tests when you:
-
-- Create security-sensitive code (auth, passwords, tokens)
-- Add new public APIs or functions
-- Fix bugs (regression test opportunity)
-- Modify error handling
-
-You'll see non-intrusive suggestions like:
+VibeTap doesn't wait for you to ask. It notices when you're writing code that needs tests:
 
 ```
-💡 Security-critical: Password validation should have tests.
+💡 Security-sensitive code detected: Password hashing
    Run `/vibetap-security` to generate security tests.
 ```
 
-### Agent
+Suggestions appear when you:
+- Create authentication or authorization code
+- Handle user input or form data
+- Work with databases or external APIs
+- Fix bugs (regression test opportunity)
+- Add new public functions or endpoints
 
-The **Test Generator Agent** handles complex test generation tasks:
+### Test Generator Agent
+
+For complex testing needs, Claude automatically invokes the VibeTap agent:
 
 - Multi-file test suite generation
-- Security audit test creation
+- Comprehensive security audits
 - Integration test scaffolding
 - Test coverage analysis
 
-Claude invokes this agent automatically for comprehensive testing needs.
+### Smart Style Matching
 
-## Usage Examples
+VibeTap learns from your existing tests:
 
-### Generate Tests for Current Work
+- Matches your assertion style (expect vs assert)
+- Uses your naming conventions (describe/it vs test)
+- Follows your setup/teardown patterns
+- Adapts to your framework (Vitest, Jest, Pytest, etc.)
 
-```
-/vibetap
-```
+### Security First
 
-Analyzes your staged changes and suggests tests.
+Every analysis includes security checks:
 
-### Security-Focused Tests
+| Category | What It Catches |
+|----------|-----------------|
+| Injection | SQL, XSS, command injection |
+| Authentication | Weak passwords, session issues |
+| Authorization | Privilege escalation, IDOR |
+| Data Exposure | Logging secrets, error leaks |
+| Input Validation | Type confusion, buffer issues |
 
-```
-/vibetap-security
-```
+## Supported Frameworks
 
-Generates tests for OWASP Top 10 vulnerabilities, auth bypasses, injection attacks, etc.
-
-### Apply Suggestions
-
-```
-/vibetap-apply 1        # Apply suggestion 1
-/vibetap-apply 1 2 3    # Apply multiple
-/vibetap-apply 1-3      # Apply range
-/vibetap-apply all      # Apply all suggestions
-```
-
-### Watch Mode
-
-For continuous test suggestions as you code:
-
-```bash
-vibetap watch
-```
+| Language | Test Frameworks |
+|----------|----------------|
+| TypeScript/JavaScript | Vitest, Jest, Mocha, Playwright, Cypress |
+| Python | Pytest, unittest, Robot Framework |
+| Go | testing, testify, ginkgo |
+| Rust | cargo test, proptest |
+| Ruby | RSpec, Minitest |
+| Java | JUnit, TestNG |
 
 ## Configuration
 
-The plugin works out of the box. For customization, create `.vibetap/config.json`:
+Create `.vibetap/config.json` in your project for customization:
 
 ```json
 {
   "version": "1.0",
   "testRunner": "vitest",
+  "testDirectory": "tests",
   "generation": {
     "maxSuggestions": 5,
     "includeSecurity": true,
-    "includeNegativePaths": true
-  }
+    "includeNegativePaths": true,
+    "includeEdgeCases": true
+  },
+  "ignore": [
+    "*.config.ts",
+    "migrations/**",
+    "scripts/**"
+  ]
 }
 ```
 
-## Supported Frameworks
-
-| Language | Frameworks |
-|----------|------------|
-| TypeScript/JavaScript | Vitest, Jest, Mocha, Playwright |
-| Python | Pytest, unittest |
-| Go | testing, testify |
-| Rust | cargo test |
-| Ruby | RSpec, Minitest |
-
 ## How It Works
 
-1. **Analyze**: VibeTap examines your code changes
-2. **Identify**: Finds functions, APIs, and logic to test
-3. **Generate**: Creates comprehensive test cases
-4. **Match**: Adapts to your existing test style
-5. **Apply**: Writes tests to your project
+```
+┌────────────────────────────────────────────────────────────────────┐
+│                         Claude Code IDE                             │
+├────────────────────────────────────────────────────────────────────┤
+│                                                                     │
+│    You:  /vibetap                                                  │
+│                                                                     │
+│    ┌─────────────────────────────────────────────────────────────┐ │
+│    │  VibeTap Plugin                                              │ │
+│    │  ├── Reads staged git changes                               │ │
+│    │  ├── Analyzes code context                                  │ │
+│    │  ├── Calls VibeTap API (or CLI)                            │ │
+│    │  └── Presents suggestions                                   │ │
+│    └─────────────────────────────────────────────────────────────┘ │
+│                                                                     │
+│    Claude:                                                          │
+│    📝 Found 3 test suggestions for src/auth.ts                     │
+│                                                                     │
+│    1. Unit Test: validateToken function          [HIGH PRIORITY]   │
+│       Tests JWT validation including expiry and signature          │
+│                                                                     │
+└────────────────────────────────────────────────────────────────────┘
+```
+
+1. **You run** `/vibetap` in Claude Code
+2. **Plugin analyzes** your staged git changes
+3. **AI generates** test suggestions matching your style
+4. **You review** and pick which tests to add
+5. **Plugin writes** tests directly to your project
+
+## CLI Integration
+
+The plugin uses the VibeTap CLI for heavy lifting:
+
+```bash
+vibetap now          # Generate suggestions (what /vibetap does)
+vibetap apply 1      # Apply suggestion (what /vibetap-apply does)
+vibetap watch        # Continuous mode
+vibetap hook install # Pre-commit integration
+```
 
 ## Privacy
 
-- Code is analyzed locally when possible
-- API calls only send diff context, not full files
+Your code privacy is our priority:
+
+- Only git diffs are sent (not full files)
 - No code is stored on VibeTap servers
-- See https://vibetap.dev/privacy for details
+- All API calls use TLS 1.3 encryption
+- Self-hosted option available for enterprise
 
-## CLI Commands
-
-The plugin uses the VibeTap CLI under the hood:
-
-```bash
-vibetap now          # Generate suggestions
-vibetap apply        # Apply suggestions
-vibetap revert       # Undo applied tests
-vibetap run          # Run generated tests
-vibetap watch        # Continuous mode
-vibetap hush         # Silence suggestions temporarily
-```
+See our [Privacy Policy](https://vibetap.dev/privacy) for details.
 
 ## Troubleshooting
 
-### Plugin not working?
+### Plugin not responding?
 
-1. Check installation: `/plugins`
-2. Verify CLI: `vibetap --version`
-3. Check auth: `vibetap auth status`
+```bash
+# Check plugin is installed
+/plugins
+
+# Verify CLI installation
+vibetap --version
+
+# Check authentication
+vibetap auth status
+```
 
 ### No suggestions generated?
 
-1. Stage some changes: `git add .`
-2. Ensure changes are code (not config/docs)
-3. Check VibeTap account limits
+1. Make sure you have staged changes: `git add .`
+2. Ensure changes are code files (not just config/docs)
+3. Check your VibeTap account limits at [vibetap.dev/dashboard](https://vibetap.dev/dashboard)
 
 ### Tests don't match my style?
 
-The plugin learns from your existing tests. If you have existing test files, VibeTap will match their patterns.
+VibeTap learns from existing tests. Add a few example tests to your project and VibeTap will match their patterns automatically.
+
+## Contributing
+
+We welcome contributions! VibeTap is open source under the MIT license.
+
+### Plugin Structure
+
+```
+vibetap-claude-plugin/
+├── .claude-plugin/
+│   └── plugin.json        # Plugin manifest
+├── commands/
+│   ├── vibetap.md         # Main command
+│   ├── vibetap-security.md # Security focus
+│   └── vibetap-apply.md   # Apply suggestions
+├── agents/
+│   └── test-generator.md  # Complex test generation
+├── skills/
+│   └── test-suggester/    # Proactive suggestions
+│       └── SKILL.md
+└── README.md
+```
+
+### Local Development
+
+```bash
+# Clone the repo
+git clone https://github.com/devtunehq/vibetap-claude-plugin.git
+
+# Link locally for testing
+cd vibetap-claude-plugin
+# (In Claude Code)
+/plugins install ./path/to/vibetap-claude-plugin
+```
+
+### Submitting Changes
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Test locally in Claude Code
+5. Submit a pull request
 
 ## Support
 
-- Documentation: https://vibetap.dev/docs
-- Issues: https://github.com/devtunehq/vibetap-claude-plugin/issues
-- Discord: https://discord.gg/vibetap
+- **Docs**: [vibetap.dev/docs](https://vibetap.dev/docs)
+- **Discord**: [discord.gg/vibetap](https://discord.gg/vibetap)
+- **Issues**: [GitHub Issues](https://github.com/devtunehq/vibetap-claude-plugin/issues)
+- **Twitter**: [@vibetapdev](https://twitter.com/vibetapdev)
 
 ## License
 
@@ -194,4 +330,10 @@ MIT License - see [LICENSE](LICENSE) for details.
 
 ---
 
-Made with ❤️ by [DevTune HQ](https://devtunehq.com) for vibe coders everywhere.
+<p align="center">
+  Made with ❤️ by <a href="https://devtunehq.com">DevTune HQ</a> for vibe coders everywhere.
+</p>
+
+<p align="center">
+  <sub>Works best with <a href="https://github.com/devtunehq/vibetap-cli">VibeTap CLI</a></sub>
+</p>
